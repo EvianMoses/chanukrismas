@@ -70,6 +70,11 @@ h1{font-size:clamp(46px,8vw,84px);color:var(--gold)}
 .gold{background:var(--gold);color:#2a0b13}
 .ice{background:var(--ice);color:#0b2636}
 .ghost{border-color:rgba(255,243,226,.45);color:var(--ink)}
+.actions.nav{margin-top:10px}
+.hero-details .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:460px}
+.hero-details .btn{padding:0 12px;font-size:16px;white-space:nowrap}
+.glow{background:#fff6dd;color:#2a0b13;border-color:var(--gold);animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,198,92,.55),0 0 14px rgba(255,198,92,.45)}50%{box-shadow:0 0 0 7px rgba(255,198,92,0),0 0 30px rgba(255,198,92,.9)}}
 .hero-pics{position:relative;aspect-ratio:1/1;margin-top:-28px;z-index:2}
 .polaroid{position:absolute;margin:0;background:#fffaf2;padding:12px 12px 0;border-radius:3px;box-shadow:0 14px 26px rgba(0,0,0,.42)}
 .polaroid video,.polaroid img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#1a0a0e}
@@ -108,9 +113,11 @@ h1{font-size:clamp(46px,8vw,84px);color:var(--gold)}
    <p class="countdown" id="countdown">עוד כמה ימים</p>
    <div class="actions">
     <a class="btn gold" href="#rsvp">לאשר הגעה בשנייה</a>
+    <a class="btn glow cal-link" target="_blank" rel="noopener">הוספה ליומן ✨</a>
+   </div>
+   <div class="actions nav">
     <a class="btn ice" href="https://waze.com/ul?q=%D7%97%D7%A8%D7%95%D7%AA%2018%20%D7%A8%D7%9E%D7%AA%20%D7%92%D7%9F&amp;navigate=yes" target="_blank" rel="noopener">ניווט ב־Waze</a>
     <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%D7%97%D7%A8%D7%95%D7%AA%2018%2C%20%D7%A8%D7%9E%D7%AA%20%D7%92%D7%9F" target="_blank" rel="noopener">Google Maps</a>
-    <a class="btn ghost cal-link" target="_blank" rel="noopener">הוספה ליומן</a>
    </div>
   </div>
  </div>
@@ -343,22 +350,23 @@ const enc = encodeURIComponent;
 const details = 'מסיבת פיג׳מות, מרקים וטקס מתנות. לא לשכוח מתנה עטופה! ' + location.href.split('#')[0];
 const gcalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + enc(EVENT.title) +
   '&dates=20261224T190000/20261225T000000&ctz=Asia/Jerusalem&location=' + enc(EVENT.place) + '&details=' + enc(details);
-const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//chanukrismas//HE', 'BEGIN:VEVENT', 'UID:chanukrismas-2026@invite',
-  'DTSTAMP:20261208T000000Z', 'DTSTART:20261224T170000Z', 'DTEND:20261224T220000Z', 'SUMMARY:' + EVENT.title,
-  'LOCATION:חרות 18\\, רמת גן', 'DESCRIPTION:מסיבת פיג׳מות\\, מרקים וטקס מתנות. לא לשכוח מתנה עטופה!',
-  'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:מחר החנוכריסמס! לא לשכוח מתנה עטופה', 'END:VALARM',
-  'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-const icsUrl = 'data:text/calendar;charset=utf-8,' + enc(ics);
-// iPhone/iPad: the Apple calendar file opens "add event"; everyone else gets Google Calendar
-const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const icsUrl = 'chanukrismas.ics'; // a real file next to the page, so iPhone opens "Add to Calendar"
+const UA = navigator.userAgent;
+const apple = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+const android = /Android/i.test(UA);
+// Android: open the phone's own calendar app on a ready "new event" screen; falls back to Google Calendar
+const androidUrl = 'intent://#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.item/event;' +
+  'S.title=' + enc(EVENT.title) + ';S.eventLocation=' + enc(EVENT.place) + ';S.description=' + enc(details) +
+  ';l.beginTime=' + EVENT.start + ';l.endTime=' + Date.UTC(2026, 11, 24, 22, 0) +
+  ';S.browser_fallback_url=' + enc(gcalUrl) + ';end';
+const mainCal = apple ? icsUrl : android ? androidUrl : gcalUrl;
 for (const a of document.querySelectorAll('.cal-link')) {
-  a.href = apple ? icsUrl : gcalUrl;
-  if (apple) { a.removeAttribute('target'); a.setAttribute('download', 'chanukrismas.ics'); }
+  a.href = mainCal;
+  if (mainCal !== gcalUrl) a.removeAttribute('target');
 }
 const alt = $('#pop-alt');
-alt.href = apple ? gcalUrl : icsUrl;
-alt.textContent = apple ? 'משתמשים ביומן גוגל?' : 'משתמשים ביומן של אפל?';
-if (!apple) { alt.removeAttribute('target'); alt.setAttribute('download', 'chanukrismas.ics'); }
+if (apple || android) { alt.href = gcalUrl; alt.textContent = 'לא נפתח? אפשר דרך יומן גוגל'; }
+else { alt.href = icsUrl; alt.removeAttribute('target'); alt.textContent = 'משתמשים ביומן של אפל או אאוטלוק?'; }
 const pop = $('#pop');
 const closePop = () => { pop.hidden = true; };
 $('#pop-x').addEventListener('click', closePop);

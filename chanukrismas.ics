@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//chanukrismas//HE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:chanukrismas-2026@invite
+DTSTAMP:20261208T000000Z
+DTSTART:20261224T170000Z
+DTEND:20261224T220000Z
+SUMMARY:החנוכריסמס 🎄🕎
+LOCATION:חרות 18\, רמת גן
+DESCRIPTION:מסיבת פיג׳מות\, מרקים וטקס מתנות. לא לשכוח מתנה עטופה! https://evianmoses.github.io/chanukrismas/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:מחר החנוכריסמס! לא לשכוח מתנה עטופה
+END:VALARM
+END:VEVENT
+END:VCALENDAR
