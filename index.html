@@ -46,10 +46,11 @@ img,video{max-width:100%;display:block}
  var(--red)}
 .flannel::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to bottom,transparent,var(--bg))}
 #garland{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.lang{position:absolute;top:10px;inset-inline-end:max(5vw,16px);z-index:3;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:#fff6dd;color:#2a0b13;font:600 15px/1 Rubik,sans-serif;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.35)}
 .tw{animation:tw 2.6s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:1}50%{opacity:.3}}
 </style>
-<header class="flannel" aria-hidden="true"><svg id="garland"></svg></header>
+<header class="flannel"><svg id="garland" aria-hidden="true"></svg><button type="button" class="lang" id="lang" lang="en">English</button></header>
 
 <style>
 .hero{padding-top:clamp(18px,3vw,40px)}
@@ -82,6 +83,7 @@ h1{font-size:clamp(46px,8vw,84px);color:var(--gold)}
 .polaroid .clip{position:absolute;top:-16px;left:50%;width:16px;height:40px;margin-left:-8px;border-radius:3px;background:linear-gradient(90deg,#b5793f,#d9a066 50%,#a86c35);box-shadow:0 2px 3px rgba(0,0,0,.35)}
 .p1{inset-inline-end:0;top:0;width:84%;transform:rotate(-2.5deg)}
 .p1 figcaption{text-align:left;padding-left:12px}
+html[dir=ltr] .p1 figcaption{text-align:right;padding-left:0;padding-right:12px}
 .p2{inset-inline-start:0;bottom:0;width:50%;transform:rotate(4deg)}
 @media (max-width:760px){
  .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "pics" "details"}
@@ -91,32 +93,32 @@ h1{font-size:clamp(46px,8vw,84px);color:var(--gold)}
 <section class="band hero">
  <div class="wrap hero-grid">
   <div class="hero-title">
-   <h1>החנוכריסמס חוזר!</h1>
-   <p class="lede">יום ההולדת שלי נופל בדיוק בין הנרות לעץ, אז חוגגים את שניהם. בפיג׳מות.</p>
+   <h1 data-en="Chanukrismas is back!">החנוכריסמס חוזר!</h1>
+   <p class="lede" data-en="My birthday falls right between the candles and the tree, so we celebrate both. In pajamas.">יום ההולדת שלי נופל בדיוק בין הנרות לעץ, אז חוגגים את שניהם. בפיג׳מות.</p>
   </div>
   <div class="hero-pics">
    <figure class="polaroid p1"><span class="clip"></span>
-    <video id="vid" src="media/party.mp4" poster="media/party.jpg" autoplay muted loop playsinline preload="auto" aria-label="חברים בפיג׳מות פותחים מתנות ליד העץ והחנוכייה"></video>
+    <video id="vid" src="media/party.mp4" poster="media/party.jpg" autoplay muted loop playsinline preload="auto" aria-label="חברים בפיג׳מות פותחים מתנות ליד העץ והחנוכייה" data-en-aria="Friends in pajamas opening gifts by the tree and the menorah"></video>
     <figcaption lang="en" dir="ltr">pajama vibes</figcaption>
    </figure>
    <figure class="polaroid p2"><span class="clip"></span>
-    <img src="media/home.jpg" alt="חנוכייה דולקת ליד עץ אורן מקושט באורות" loading="lazy">
-    <figcaption>החנוכייה והעץ כבר מחכים לחלק לכם מתנות ;)</figcaption>
+    <img src="media/home.jpg" alt="חנוכייה דולקת ליד עץ אורן מקושט באורות" data-en-alt="A lit menorah next to a pine tree decorated with lights" loading="lazy">
+    <figcaption data-en="The menorah and the tree can&#39;t wait to hand you gifts ;)">החנוכייה והעץ כבר מחכים לחלק לכם מתנות ;)</figcaption>
    </figure>
   </div>
   <div class="hero-details">
    <div class="when">
-    <div class="date"><span>יום חמישי</span><strong>24.12</strong></div>
-    <div class="time"><span>בערב</span><strong>19:00</strong></div>
+    <div class="date"><span data-en="Thursday">יום חמישי</span><strong data-en="Dec 24">24.12</strong></div>
+    <div class="time"><span data-en="Starts at">בערב</span><strong data-en="7 PM">19:00</strong></div>
    </div>
-   <p class="where">הדירה שלי ברמת גן, חרות 18</p>
+   <p class="where" data-en="My place in Ramat Gan, 18 Herut St.">הדירה שלי ברמת גן, חרות 18</p>
    <p class="countdown" id="countdown">עוד כמה ימים</p>
    <div class="actions">
-    <a class="btn gold" href="#rsvp">לאשר הגעה בשנייה</a>
-    <a class="btn glow cal-link" target="_blank" rel="noopener">הוספה ליומן ✨</a>
+    <a class="btn gold" href="#rsvp" data-en="RSVP in a sec">לאשר הגעה בשנייה</a>
+    <a class="btn glow cal-link" target="_blank" rel="noopener" data-en="Add to calendar ✨">הוספה ליומן ✨</a>
    </div>
    <div class="actions nav">
-    <a class="btn ice" href="https://waze.com/ul?q=%D7%97%D7%A8%D7%95%D7%AA%2018%20%D7%A8%D7%9E%D7%AA%20%D7%92%D7%9F&amp;navigate=yes" target="_blank" rel="noopener">ניווט ב־Waze</a>
+    <a class="btn ice" href="https://waze.com/ul?q=%D7%97%D7%A8%D7%95%D7%AA%2018%20%D7%A8%D7%9E%D7%AA%20%D7%92%D7%9F&amp;navigate=yes" target="_blank" rel="noopener" data-en="Navigate with Waze">ניווט ב־Waze</a>
     <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%D7%97%D7%A8%D7%95%D7%AA%2018%2C%20%D7%A8%D7%9E%D7%AA%20%D7%92%D7%9F" target="_blank" rel="noopener">Google Maps</a>
    </div>
   </div>
@@ -143,31 +145,31 @@ h1{font-size:clamp(46px,8vw,84px);color:var(--gold)}
 <section class="band story">
  <div class="wrap">
   <div class="intro">
-   <p class="big">אחרי שבשנה שעברה לא היה, אני חוגג יום הולדת במסורת החורפית שלנו: מסיבת פיג׳מות של אור, אהבה ונתינה.<br><strong class="name">החנוכריסמס.</strong><br>חנוכייה דולקת, עץ מנצנץ, סיר מרק חם על הגז, והחורף נשאר מאחורי הדלת.</p>
-   <p class="personal">השנה החלטתי לעשות את זה קצת יותר אינטימי, ולכן ההזמנה אישית ולמוזמנים בלבד :)</p>
+   <p class="big" data-en="Last year it didn&#39;t happen, so this year I&#39;m celebrating my birthday with our winter tradition: a pajama party of light, love and giving.<br><strong class=&quot;name&quot;>Chanukrismas.</strong><br>A lit menorah, a twinkling tree, a pot of hot soup on the stove, and winter stays outside the door.">אחרי שבשנה שעברה לא היה, אני חוגג יום הולדת במסורת החורפית שלנו: מסיבת פיג׳מות של אור, אהבה ונתינה.<br><strong class="name">החנוכריסמס.</strong><br>חנוכייה דולקת, עץ מנצנץ, סיר מרק חם על הגז, והחורף נשאר מאחורי הדלת.</p>
+   <p class="personal" data-en="This year I decided to keep it a bit more intimate, so the invitation is personal and for invitees only :)">השנה החלטתי לעשות את זה קצת יותר אינטימי, ולכן ההזמנה אישית ולמוזמנים בלבד :)</p>
   </div>
   <div class="topics">
    <div class="topic">
     <svg class="icon" viewBox="0 0 58 58" aria-hidden="true"><path d="M20 8l-12 8 5 10 5-3v27h22V23l5 3 5-10-12-8"/><path d="M20 8c2 5 5 7 9 7s7-2 9-7"/><path d="M29 15v35"/><circle cx="33" cy="24" r="1.3"/><circle cx="33" cy="32" r="1.3"/><circle cx="33" cy="40" r="1.3"/><path d="M18 30h8M18 38h8"/></svg>
-    <h2>קוד לבוש</h2>
-    <p>פיג׳מות, וואנזיס, טרנינגים או טייצים. אפשר כמובן גם בגדים רגילים אם זה מה שעושה לכם טוב, אבל כולנו נהיה בפיג׳מה־מוד וזה הכי נוח שיש.</p>
+    <h2 data-en="Dress code">קוד לבוש</h2>
+    <p data-en="Pajamas, onesies, sweatpants or leggings. Regular clothes are totally fine too if that&#39;s what feels good, but we&#39;ll all be in pajama mode and it&#39;s the comfiest thing ever.">פיג׳מות, וואנזיס, טרנינגים או טייצים. אפשר כמובן גם בגדים רגילים אם זה מה שעושה לכם טוב, אבל כולנו נהיה בפיג׳מה־מוד וזה הכי נוח שיש.</p>
    </div>
    <div class="topic">
     <svg class="icon" viewBox="0 0 58 58" aria-hidden="true"><rect x="9" y="24" width="40" height="27" rx="2"/><rect x="6" y="16" width="46" height="9" rx="2"/><path d="M29 16v35"/><path d="M29 16c-4-8-14-10-14-4 0 4 8 4 14 4z"/><path d="M29 16c4-8 14-10 14-4 0 4-8 4-14 4z"/></svg>
-    <h2>טקס המתנות</h2>
-    <p>המסורת ממשיכה עם חלוקת מתנות מצחיקה ומרגשת בסגנון ״הגמד והענק״:</p>
+    <h2 data-en="The gift ceremony">טקס המתנות</h2>
+    <p data-en="The tradition continues with a funny, heartwarming Secret Santa style gift exchange:">המסורת ממשיכה עם חלוקת מתנות מצחיקה ומרגשת בסגנון ״הגמד והענק״:</p>
     <ul>
-     <li>כל מי שמגיע/ה מביא/ה מתנה אחת: משהו שקניתם, הכנתם, יש לכם בבית או משהו שיצחיק את כולם. <b>העיקר משהו שישמחו לקבל.</b></li>
-     <li>חשוב מאוד: <b>לעטוף כך שלא יראו מה יש בפנים!</b></li>
-     <li>מניחים הכול מתחת לעץ, ובזמן הטקס כל אחד/ת מקבל/ת מתנה ופותח/ת מול כולם.</li>
+     <li data-en="Everyone who comes brings one gift: something you bought, made, have at home, or something that will crack everyone up. <b>Just make it something people will be happy to get.</b>">כל מי שמגיע/ה מביא/ה מתנה אחת: משהו שקניתם, הכנתם, יש לכם בבית או משהו שיצחיק את כולם. <b>העיקר משהו שישמחו לקבל.</b></li>
+     <li data-en="Very important: <b>wrap it so no one can tell what&#39;s inside!</b>">חשוב מאוד: <b>לעטוף כך שלא יראו מה יש בפנים!</b></li>
+     <li data-en="Everything goes under the tree, and during the ceremony everyone gets a gift and opens it in front of everyone.">מניחים הכול מתחת לעץ, ובזמן הטקס כל אחד/ת מקבל/ת מתנה ופותח/ת מול כולם.</li>
     </ul>
    </div>
    <div class="topic">
     <svg class="icon" viewBox="0 0 58 58" aria-hidden="true"><path d="M6 30h46c0 12-10 20-23 20S6 42 6 30z"/><path d="M20 50h18"/><path d="M21 24c-3-4 3-6 0-11"/><path d="M29 24c-3-4 3-6 0-11"/><path d="M37 24c-3-4 3-6 0-11"/><path d="M44 30l8-14"/></svg>
-    <h2>אוכל, עזרה ושתייה</h2>
+    <h2 data-en="Food, help and drinks">אוכל, עזרה ושתייה</h2>
     <ul>
-     <li><b>אוכל וארגון:</b> תפריט חורפי של מרקים ועוד. בא לכם להכין משהו? סמנו בטופס למטה. רוצים להגיע מוקדם יותר לעזור לבשל ולארגן? דברו איתי.</li>
-     <li><b>אלכוהול ושתייה:</b> מוזמנים להביא כוהליים ושתייה לפי הטעם שלכם. מה שנביא, זה מה שיהיה.</li>
+     <li data-en="<b>Food:</b> a winter menu of soups and more. Feel like making something? Tick it in the form below. Want to come early to help cook and set up? Talk to me."><b>אוכל וארגון:</b> תפריט חורפי של מרקים ועוד. בא לכם להכין משהו? סמנו בטופס למטה. רוצים להגיע מוקדם יותר לעזור לבשל ולארגן? דברו איתי.</li>
+     <li data-en="<b>Drinks:</b> bring whatever booze and drinks you like. What we bring is what we&#39;ll have."><b>אלכוהול ושתייה:</b> מוזמנים להביא כוהליים ושתייה לפי הטעם שלכם. מה שנביא, זה מה שיהיה.</li>
     </ul>
    </div>
   </div>
@@ -227,25 +229,25 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
 <section class="band rsvp" id="rsvp">
  <div class="card">
   <div id="ask">
-   <h2>מגיעים?</h2>
-   <p class="sub">שנייה, רק לאשר אם מגיעים או לא. זה ממש יעזור לי 🙏</p>
+   <h2 data-en="Coming?">מגיעים?</h2>
+   <p class="sub" data-en="Just a sec to let me know if you&#39;re coming or not. It really helps 🙏">שנייה, רק לאשר אם מגיעים או לא. זה ממש יעזור לי 🙏</p>
    <p class="count" id="count" hidden></p>
    <form id="form" novalidate>
     <div class="field">
-     <label for="f-name">שם מלא</label>
-     <input type="text" id="f-name" autocomplete="name" maxlength="60" placeholder="איך קוראים לך?">
+     <label for="f-name" data-en="Full name">שם מלא</label>
+     <input type="text" id="f-name" autocomplete="name" maxlength="60" placeholder="איך קוראים לך?" data-en-ph="What&#39;s your name?">
     </div>
     <fieldset>
-     <legend>אז מה אומר/ת?</legend>
+     <legend data-en="So, what do you say?">אז מה אומר/ת?</legend>
      <div class="seg">
-      <input type="radio" name="status" id="s-yes" value="yes"><label for="s-yes">מגיע/ה 🎉</label>
-      <input type="radio" name="status" id="s-maybe" value="maybe"><label for="s-maybe">אולי</label>
-      <input type="radio" name="status" id="s-no" value="no"><label for="s-no">לא אוכל/ה</label>
+      <input type="radio" name="status" id="s-yes" value="yes"><label for="s-yes" data-en="I&#39;m in 🎉">מגיע/ה 🎉</label>
+      <input type="radio" name="status" id="s-maybe" value="maybe"><label for="s-maybe" data-en="Maybe">אולי</label>
+      <input type="radio" name="status" id="s-no" value="no"><label for="s-no" data-en="Can&#39;t make it">לא אוכל/ה</label>
      </div>
     </fieldset>
     <div class="extras" id="extras">
-     <label class="check must"><input type="checkbox" id="f-gift">קראתי שצריך להביא מתנה עטופה לעץ (ושגם אני אקבל אחת 🎁)</label>
-     <label class="check"><input type="checkbox" id="f-soup">ממש לא חובה… אבל בא לך להכין מרק או משהו טעים אחר? כתוב/י למטה מה</label>
+     <label class="check must"><input type="checkbox" id="f-gift"><span data-en="I read that I need to bring a wrapped gift for the tree (and that I&#39;ll get one too 🎁)">קראתי שצריך להביא מתנה עטופה לעץ (ושגם אני אקבל אחת 🎁)</span></label>
+     <label class="check"><input type="checkbox" id="f-soup"><span data-en="Totally optional… but feel like making a soup or something else tasty? Write what below">ממש לא חובה… אבל בא לך להכין מרק או משהו טעים אחר? כתוב/י למטה מה</span></label>
     </div>
     <div class="field">
      <label for="f-note" id="note-label">משהו שכדאי שאדע? (לא חובה)</label>
@@ -254,7 +256,7 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
     <input type="text" class="hp" id="f-website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="err" id="err" role="alert" hidden></p>
     <button type="submit" class="btn red" id="submit">שליחה</button>
-    <p class="demo" id="demo" hidden>תצוגה מקדימה: הטופס עוד לא מחובר לגיליון, אז שום דבר לא נשמר.</p>
+    <p class="demo" id="demo" hidden data-en="Preview: the form isn&#39;t connected to the sheet yet, so nothing is saved.">תצוגה מקדימה: הטופס עוד לא מחובר לגיליון, אז שום דבר לא נשמר.</p>
    </form>
   </div>
   <div id="done" hidden>
@@ -262,10 +264,10 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
    <p id="done-text"></p>
    <p id="done-extra"></p>
    <div class="actions" id="cal">
-    <a class="btn red cal-link" target="_blank" rel="noopener">הוספה ליומן בקליק</a>
-    <a class="btn wa" href="https://chat.whatsapp.com/KmAorGrrcsj54m3PxvCkIW" target="_blank" rel="noopener">להצטרף לקבוצת הוואטסאפ</a>
+    <a class="btn red cal-link" target="_blank" rel="noopener" data-en="Add to calendar in one tap">הוספה ליומן בקליק</a>
+    <a class="btn wa" data-en="Join the WhatsApp group" href="https://chat.whatsapp.com/KmAorGrrcsj54m3PxvCkIW" target="_blank" rel="noopener">להצטרף לקבוצת הוואטסאפ</a>
    </div>
-   <button type="button" class="link" id="edit">לשנות את התשובה</button>
+   <button type="button" class="link" id="edit" data-en="Change my answer">לשנות את התשובה</button>
   </div>
  </div>
 </section>
@@ -280,19 +282,19 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
 </style>
 <div id="pop" class="pop" hidden role="dialog" aria-modal="true" aria-labelledby="pop-title">
  <div class="pop-box">
-  <button type="button" class="pop-x" id="pop-x" aria-label="סגירה">✕</button>
+  <button type="button" class="pop-x" id="pop-x" aria-label="סגירה" data-en-aria="Close">✕</button>
   <p class="pop-emoji" aria-hidden="true">🎄🕎🎁</p>
-  <h2 id="pop-title">התרגשות!</h2>
-  <p class="pop-text">נתראה :)</p>
-  <a class="btn red cal-link" target="_blank" rel="noopener">הוספה ליומן בקליק</a>
-  <a class="btn wa" href="https://chat.whatsapp.com/KmAorGrrcsj54m3PxvCkIW" target="_blank" rel="noopener">להצטרף לקבוצת הוואטסאפ</a>
+  <h2 id="pop-title" data-en="So excited!">התרגשות!</h2>
+  <p class="pop-text" data-en="See you :)">נתראה :)</p>
+  <a class="btn red cal-link" target="_blank" rel="noopener" data-en="Add to calendar in one tap">הוספה ליומן בקליק</a>
+  <a class="btn wa" data-en="Join the WhatsApp group" href="https://chat.whatsapp.com/KmAorGrrcsj54m3PxvCkIW" target="_blank" rel="noopener">להצטרף לקבוצת הוואטסאפ</a>
   <a class="pop-alt" id="pop-alt" target="_blank" rel="noopener"></a>
  </div>
 </div>
-<a id="nudge" href="#rsvp" class="off"><span>עוד לא אישרת הגעה?</span><span class="go">לאשר עכשיו</span></a>
+<a id="nudge" href="#rsvp" class="off"><span data-en="Haven&#39;t RSVP&#39;d yet?">עוד לא אישרת הגעה?</span><span class="go" data-en="RSVP now">לאשר עכשיו</span></a>
 <footer class="band foot" style="padding-bottom:0">
- <h2>נתראה 😘🩵</h2>
- <p class="sig">אביעד</p>
+ <h2 data-en="See you 😘🩵">נתראה 😘🩵</h2>
+ <p class="sig" data-en="Aviad">אביעד</p>
  <div class="strip" aria-hidden="true"></div>
 </footer>
 
@@ -304,7 +306,38 @@ const CONFIG = { endpoint: 'https://script.google.com/macros/s/AKfycbzzJ60bYXTqe
 const EVENT = { start: Date.UTC(2026, 11, 24, 17, 0), title: 'החנוכריסמס 🎄🕎', place: 'חרות 18, רמת גן' };
 const KEY = 'chanukrismas-2026';
 const $ = s => document.querySelector(s);
-const LABEL = { yes: 'מגיע/ה', maybe: 'אולי', no: 'לא מגיע/ה' };
+const I18N = {
+  he: {
+    title: 'החנוכריסמס חוזר', ev: 'החנוכריסמס 🎄🕎', place: 'חרות 18, רמת גן',
+    details: 'מסיבת פיג׳מות, מרקים וטקס מתנות. לא לשכוח מתנה עטופה! ',
+    days: n => `עוד ${n} ימים`, two: 'עוד יומיים!', one: 'מחר!', tonight: 'הערב!', now: 'עכשיו, בואו!', over: 'היה מהמם, תודה שבאתם',
+    altG: 'לא נפתח? אפשר דרך יומן גוגל', altA: 'משתמשים ביומן של אפל או אאוטלוק?',
+    noteSoup: 'מה תביא/י? (מרק, או כל דבר טעים אחר)', note: 'משהו שכדאי שאדע? (לא חובה)',
+    label: { yes: 'מגיע/ה', maybe: 'אולי', no: 'לא מגיע/ה' },
+    titles: { yes: 'איזה כיף, נתראה!', maybe: 'מקווה שתצליחו להגיע!', no: 'חבל, נתגעגע!' },
+    reg: (n, l) => `${n}, נרשמת בתור: ${l}.`, thanks: 'תודה שהתנדבת להביא משהו טעים! ', gift: 'נתראה עם מתנה עטופה מתחת לעץ 🎁',
+    errName: 'רק צריך לכתוב שם 🙂', errStatus: 'נשאר לבחור: מגיע/ה, אולי או לא.', errGift: 'רגע, צריך לסמן שקראת על המתנה לעץ 🎁',
+    errSend: 'משהו השתבש בשליחה. אפשר לנסות שוב בעוד רגע, או לכתוב לי בוואטסאפ.',
+    send: 'שליחה', sending: 'שולח…', count: n => `כבר ${n} אישרו הגעה`, toggle: 'English'
+  },
+  en: {
+    title: 'Chanukrismas is back', ev: 'Chanukrismas 🎄🕎', place: '18 Herut St, Ramat Gan',
+    details: 'Pajama party, soups and a gift exchange. Don\'t forget a wrapped gift! ',
+    days: n => `${n} days to go`, two: '2 days to go!', one: 'Tomorrow!', tonight: 'Tonight!', now: 'Happening now, come!', over: 'It was amazing, thanks for coming',
+    altG: 'Didn\'t open? Use Google Calendar', altA: 'Using Apple Calendar or Outlook?',
+    noteSoup: 'What will you bring? (soup, or anything tasty)', note: 'Anything I should know? (optional)',
+    label: { yes: 'coming', maybe: 'maybe', no: 'not coming' },
+    titles: { yes: 'Yay, see you there!', maybe: 'Hope you can make it!', no: 'Too bad, we\'ll miss you!' },
+    reg: (n, l) => `${n}, you\'re registered as: ${l}.`, thanks: 'Thanks for volunteering to bring something tasty! ', gift: 'See you with a wrapped gift under the tree 🎁',
+    errName: 'Just need your name 🙂', errStatus: 'Pick one: coming, maybe or not.', errGift: 'Wait, please tick that you read about the gift for the tree 🎁',
+    errSend: 'Something went wrong. Try again in a moment, or message me on WhatsApp.',
+    send: 'Send', sending: 'Sending…', count: n => `${n} people already confirmed`, toggle: 'עברית'
+  }
+};
+let lang = 'he';
+try { lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : (localStorage.getItem('chanukrismas-lang') || 'he'); } catch (e) {}
+if (lang !== 'en') lang = 'he';
+const T = k => I18N[lang][k];
 
 // ---- garland ----
 const COLORS = ['#fff2c4', '#ffc65c', '#a5dcff', '#b8f5c9'];
@@ -343,34 +376,35 @@ else { vid.muted = true; const p = vid.play(); if (p && p.catch) p.catch(() => {
 const cd = $('#countdown');
 const ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date()).split('-').map(Number);
 const days = Math.round((Date.UTC(2026, 11, 24) - Date.UTC(ymd[0], ymd[1] - 1, ymd[2])) / 864e5);
-if (days > 2) cd.textContent = `עוד ${days} ימים`;
-else if (days === 2) cd.textContent = 'עוד יומיים!';
-else if (days === 1) cd.textContent = 'מחר!';
-else if (days === 0) cd.textContent = Date.now() < EVENT.start ? 'הערב!' : 'עכשיו, בואו!';
-else cd.textContent = 'היה מהמם, תודה שבאתם';
+const renderCountdown = () => {
+  cd.textContent = days > 2 ? T('days')(days) : days === 2 ? T('two') : days === 1 ? T('one') :
+    days === 0 ? (Date.now() < EVENT.start ? T('tonight') : T('now')) : T('over');
+};
 
 // ---- calendar links ----
 const enc = encodeURIComponent;
-const details = 'מסיבת פיג׳מות, מרקים וטקס מתנות. לא לשכוח מתנה עטופה! ' + location.href.split('#')[0];
-const gcalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + enc(EVENT.title) +
-  '&dates=20261224T190000/20261225T000000&ctz=Asia/Jerusalem&location=' + enc(EVENT.place) + '&details=' + enc(details);
 const icsUrl = 'chanukrismas.ics'; // a real file next to the page, so iPhone opens "Add to Calendar"
 const UA = navigator.userAgent;
 const apple = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
 const android = /Android/i.test(UA);
-// Android: open the phone's own calendar app on a ready "new event" screen; falls back to Google Calendar
-const androidUrl = 'intent://#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.item/event;' +
-  'S.title=' + enc(EVENT.title) + ';S.eventLocation=' + enc(EVENT.place) + ';S.description=' + enc(details) +
-  ';l.beginTime=' + EVENT.start + ';l.endTime=' + Date.UTC(2026, 11, 24, 22, 0) +
-  ';S.browser_fallback_url=' + enc(gcalUrl) + ';end';
-const mainCal = apple ? icsUrl : android ? androidUrl : gcalUrl;
-for (const a of document.querySelectorAll('.cal-link')) {
-  a.href = mainCal;
-  if (mainCal !== gcalUrl) a.removeAttribute('target');
-}
 const alt = $('#pop-alt');
-if (apple || android) { alt.href = gcalUrl; alt.textContent = 'לא נפתח? אפשר דרך יומן גוגל'; }
-else { alt.href = icsUrl; alt.removeAttribute('target'); alt.textContent = 'משתמשים ביומן של אפל או אאוטלוק?'; }
+const buildCal = () => {
+  const details = T('details') + location.href.split('#')[0];
+  const gcalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + enc(T('ev')) +
+    '&dates=20261224T190000/20261225T000000&ctz=Asia/Jerusalem&location=' + enc(T('place')) + '&details=' + enc(details);
+  // Android: open the phone's own calendar app on a ready "new event" screen; falls back to Google Calendar
+  const androidUrl = 'intent://#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.item/event;' +
+    'S.title=' + enc(T('ev')) + ';S.eventLocation=' + enc(T('place')) + ';S.description=' + enc(details) +
+    ';l.beginTime=' + EVENT.start + ';l.endTime=' + Date.UTC(2026, 11, 24, 22, 0) +
+    ';S.browser_fallback_url=' + enc(gcalUrl) + ';end';
+  const mainCal = apple ? icsUrl : android ? androidUrl : gcalUrl;
+  for (const a of document.querySelectorAll('.cal-link')) {
+    a.href = mainCal;
+    if (mainCal !== gcalUrl) a.removeAttribute('target'); else a.target = '_blank';
+  }
+  if (apple || android) { alt.href = gcalUrl; alt.target = '_blank'; alt.textContent = T('altG'); }
+  else { alt.href = icsUrl; alt.removeAttribute('target'); alt.textContent = T('altA'); }
+};
 const pop = $('#pop');
 const closePop = () => { pop.hidden = true; };
 $('#pop-x').addEventListener('click', closePop);
@@ -391,7 +425,7 @@ const statusVal = () => { const r = form.querySelector('input[name=status]:check
 const syncExtras = () => {
   const st = statusVal();
   $('#extras').hidden = st === 'no';
-  $('#note-label').textContent = $('#f-soup').checked ? 'מה תביא/י? (מרק, או כל דבר טעים אחר)' : 'משהו שכדאי שאדע? (לא חובה)';
+  $('#note-label').textContent = $('#f-soup').checked ? T('noteSoup') : T('note');
 };
 form.addEventListener('change', ev => { syncExtras(); if (ev.target.id === 'f-soup' && ev.target.checked) $('#f-note').focus(); if (ev.target.id === 'f-gift') $('.must').classList.remove('bad'); });
 if (!CONFIG.endpoint) $('#demo').hidden = false;
@@ -407,16 +441,10 @@ const fill = r => {
 };
 
 const showDone = r => {
-  const titles = { yes: 'איזה כיף, נתראה!', maybe: 'מקווה שתצליחו להגיע!', no: 'חבל, נתגעגע!' };
-  $('#done-title').textContent = titles[r.status];
-  $('#done-text').textContent = `${r.name}, נרשמת בתור: ${LABEL[r.status]}.`;
+  $('#done-title').textContent = T('titles')[r.status];
+  $('#done-text').textContent = T('reg')(r.name, T('label')[r.status]);
   let extra = '';
-  if (r.status !== 'no') {
-    const thanks = [];
-    if (r.soup) thanks.push('שהתנדבת להביא משהו טעים');
-    if (thanks.length) extra = 'תודה ' + thanks.join(' ו') + '! ';
-    extra += 'נתראה עם מתנה עטופה מתחת לעץ 🎁';
-  }
+  if (r.status !== 'no') extra = (r.soup ? T('thanks') : '') + T('gift');
   $('#done-extra').textContent = extra;
   $('#cal').hidden = r.status === 'no';
   $('#ask').hidden = true;
@@ -444,10 +472,10 @@ form.addEventListener('submit', async ev => {
   err.hidden = true;
   const name = $('#f-name').value.trim().replace(/\s+/g, ' ');
   const status = statusVal();
-  if (name.length < 2) { err.textContent = 'רק צריך לכתוב שם 🙂'; err.hidden = false; $('#f-name').focus(); return; }
-  if (!status) { err.textContent = 'נשאר לבחור: מגיע/ה, אולי או לא.'; err.hidden = false; return; }
+  if (name.length < 2) { err.textContent = T('errName'); err.hidden = false; $('#f-name').focus(); return; }
+  if (!status) { err.textContent = T('errStatus'); err.hidden = false; return; }
   const coming = status !== 'no';
-  if (coming && !$('#f-gift').checked) { err.textContent = 'רגע, צריך לסמן שקראת על המתנה לעץ 🎁'; err.hidden = false; $('.must').classList.add('bad'); return; }
+  if (coming && !$('#f-gift').checked) { err.textContent = T('errGift'); err.hidden = false; $('.must').classList.add('bad'); return; }
   const rec = {
     id: deviceId, name, status,
     soup: coming && $('#f-soup').checked,
@@ -456,7 +484,7 @@ form.addEventListener('submit', async ev => {
     note: $('#f-note').value.trim()
   };
   btn.disabled = true;
-  btn.textContent = 'שולח…';
+  btn.textContent = T('sending');
   try {
     if (CONFIG.endpoint) {
       const ctl = new AbortController();
@@ -474,25 +502,51 @@ form.addEventListener('submit', async ev => {
     $('#rsvp').scrollIntoView({ block: 'start' });
     if (coming) { pop.hidden = false; pop.querySelector('.cal-link').focus(); }
   } catch (e) {
-    err.textContent = 'משהו השתבש בשליחה. אפשר לנסות שוב בעוד רגע, או לכתוב לי בוואטסאפ.';
+    err.textContent = T('errSend');
     err.hidden = false;
   } finally {
     btn.disabled = false;
-    btn.textContent = 'שליחה';
+    btn.textContent = T('send');
   }
 });
 
-if (saved && saved.name && LABEL[saved.status]) { fill(saved); showDone(saved); }
-else syncExtras();
+// ---- language switch ----
+for (const el of document.querySelectorAll('[data-en]')) el.dataset.he = el.innerHTML;
+for (const el of document.querySelectorAll('[data-en-ph]')) el.dataset.hePh = el.placeholder;
+for (const el of document.querySelectorAll('[data-en-aria]')) el.dataset.heAria = el.getAttribute('aria-label');
+for (const el of document.querySelectorAll('[data-en-alt]')) el.dataset.heAlt = el.alt;
+let lastCount = 0;
+const renderCount = () => { if (lastCount > 0) { const c = $('#count'); c.textContent = T('count')(lastCount); c.hidden = false; } };
+const setLang = l => {
+  lang = l;
+  try { localStorage.setItem('chanukrismas-lang', l); } catch (e) {}
+  const en = l === 'en';
+  document.documentElement.lang = l;
+  document.documentElement.dir = en ? 'ltr' : 'rtl';
+  for (const el of document.querySelectorAll('[data-en]')) el.innerHTML = en ? el.dataset.en : el.dataset.he;
+  for (const el of document.querySelectorAll('[data-en-ph]')) el.placeholder = en ? el.dataset.enPh : el.dataset.hePh;
+  for (const el of document.querySelectorAll('[data-en-aria]')) el.setAttribute('aria-label', en ? el.dataset.enAria : el.dataset.heAria);
+  for (const el of document.querySelectorAll('[data-en-alt]')) el.alt = en ? el.dataset.enAlt : el.dataset.heAlt;
+  document.title = T('title');
+  $('#lang').textContent = T('toggle');
+  $('#lang').lang = en ? 'he' : 'en';
+  renderCountdown();
+  buildCal();
+  syncExtras();
+  if (!btn.disabled) btn.textContent = T('send');
+  err.hidden = true;
+  if (!$('#done').hidden && saved) showDone(saved);
+  renderCount();
+};
+$('#lang').addEventListener('click', () => setLang(lang === 'en' ? 'he' : 'en'));
+
+if (saved && saved.name && I18N.he.label[saved.status]) { fill(saved); showDone(saved); }
+setLang(lang);
 
 // ---- headcount, only if it is switched on in the sheet's settings ----
 if (CONFIG.endpoint) {
   fetch(CONFIG.endpoint).then(r => r.json()).then(j => {
-    if (j && j.showCount && j.count > 0) {
-      const c = $('#count');
-      c.textContent = `כבר ${Number(j.count)} אישרו הגעה`;
-      c.hidden = false;
-    }
+    if (j && j.showCount && j.count > 0) { lastCount = Number(j.count); renderCount(); }
   }).catch(() => {});
 }
 }
